@@ -1,1 +1,1 @@
-Jack, put your stuff here.
+https://github.com/TurAslan/TREC-ROS/blob/master/Ubuntu%2018.04%20and%20rt-kernel.pdf
