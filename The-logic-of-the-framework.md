@@ -1,2 +1,11 @@
+This is the rqt_graph output when all of the executables are running in ROS
 ![This is the rqt_graph output when all of the executables are running in ROS](https://github.com/TurAslan/TREC-ROS/blob/master/darwinop_urdf_tester/rosgraph.png)
+`/robot_state_publisher` is RVIZ
 
+`/joint_states` and `/read_joint_states` are rostopic messages that are sent from the nodes. `/joint_states` is published by the `joint_moverDarwin.cpp`, while `ethercat_master.cpp` and RVIZ subscribe to it. 
+
+`ethercat_master.cpp` handles communication between the Linux machine and the EtherCAT slaves, like an arduino. It subscribes to `/joint_states` and converts the message into a format that is efficient to send through EtherCAT. Each motor is assigned its own ID and for each motor, there are four bytes that are sent/received: ID, motor state and 2 bytes for the position goal. The motor state is the condition of the dynamixel, whether it is loosened or closed. Where loosened means that the motors are free to move and are not locked, while closed means that they have been given a goal position and they are locked to that position. The reason to use 2 bytes for the motor position is due to the fact that dynamixels have a very high accuracy for their motor position - 12 bits. Thus, using 8 bits is not enough to drive a motor precisely. 
+
+When the EtherCAT slave sends data, `ethercat_master.cpp` converts this data back to the same format as `/joint_states` message and publishes a new message - `/read_joint_states` that will be used by `joint_moverDarwin.cpp`
+
+`joint_moverDarwin.cpp` should be the high level controller that publishes the joint states it has calculated. For now, since it does not have any high level controls, it just parses the read joint states from `ethercat_master.cpp` to `/joint_states` and publishes it without processing it. However, it is possible to have simple controls, like mimic mode and type-goal mode, where the user can input the goal position of a motor in real time. These are commented out in the code and more information is present inside the code. 
