@@ -10,7 +10,7 @@ where:
 
 {name of launch file} for example is `displayDarwin.launch` on the original machine
 
-Inputting `roslaunch darwinop_urdf_tester displayDarwin.launch` to the terminal will run all of the files/
+Inputting `roslaunch darwinop_urdf_tester displayDarwin.launch` to the terminal will run RVIZ and will be waiting for joints to be published to rostopic.
 
 
 Manual way:
@@ -31,6 +31,9 @@ ethercat_master.cpp
 
 joint_moverDarwin.cpp
 
+displayDarwin.launch
 
 For more information on how rosrun works, visit: http://wiki.ros.org/rosbash#rosrun
+
+And for roslaunch, visit: http://wiki.ros.org/roslaunch
 
