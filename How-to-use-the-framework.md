@@ -33,7 +33,3 @@ joint_moverDarwin.cpp
 
 displayDarwin.launch
 
-For more information on how rosrun works, visit: http://wiki.ros.org/rosbash#rosrun
-
-And for roslaunch, visit: http://wiki.ros.org/roslaunch
-
