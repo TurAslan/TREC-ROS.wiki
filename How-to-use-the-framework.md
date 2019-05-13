@@ -25,7 +25,7 @@ After having the ros master operational, we can run the rest of our files, using
 
 For example, inputting `rosrun darwinop_urdf_tester ethercat_master.cpp enp1s0` will run the ethercat master from our node. `enp1s0` is the ethernet socket, connecting the machine and the slave.
 
-This is the list of files needed to work _(for more information on how these files interact with each other, see **The logic**)_
+This is the list of files needed to work _(for more information on how these files interact with each other, see **The logic of the framework**)_
 
 ethercat_master.cpp
 
