@@ -1,3 +1,14 @@
+Before even trying to run any files, we must source everything to be able to use ROS in the terminal. Running the following commands will source ROS:
+
+`rossource`
+
+`cd ~/catkin_ws`
+
+`source ./devel/setup.bash`
+
+where `catkin_ws` is the workplace, where ros nodes are located.
+
+
 There are two ways, the framework can be launched. The easiest way is to use the .launch file to run all of the necessary files at the same time, however if requires a .launch file to be created first. The other way is to manually run the files in the terminal. Note: the ethercat_master.cpp requires root to launch.
 
 Easy/fast way:
